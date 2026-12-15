@@ -16,7 +16,7 @@
 
 > **Averages epoched MEG/EEG data per condition with MNE-Python and plots each evoked response (butterfly plus topographies), outputting PNG figures and an HTML report.**
 
-Computes `Epochs.average()` for every event type in the epochs and draws an `Evoked.plot_joint` figure for each, saved as PNG files in `out_figs` and collected in an HTML report with `Report.add_evokeds`. It also writes a `product.json` with dataset statistics (number of epochs, conditions, channels, sampling rate) and the first six condition plots embedded. Use it as a visual check of ERPs/ERFs after epoching. It takes the epochs file as its only input and has no other parameters.
+Computes `Epochs.average()` for every event type in the epochs and draws an `Evoked.plot_joint` figure for each, saved as PNG files in `out_figs` and collected in an HTML report with `Report.add_evokeds`. It also writes a `product.json` with dataset statistics (number of epochs, conditions, channels, sampling rate) and the condition plots embedded. Use it as a visual check of ERPs/ERFs after epoching. It takes the epochs file as its only input and has no other parameters.
 
 | | |
 |---|---|
@@ -45,7 +45,7 @@ Computes `Epochs.average()` for every event type in the epochs and draws an `Evo
 
 ### On brainlife.io
 
-Open the App at [doi.org/10.25663/brainlife.app.894](https://doi.org/10.25663/brainlife.app.894), choose the `neuro/meeg/mne/epochs` dataset (e.g. produced by the `epoch` app) from your project as the `epo` input and press **Execute**. The HTML report is saved to your project as `report/html`; the dataset statistics and the first six condition plots are shown in the `product.json` view of the process.
+Open the App at [doi.org/10.25663/brainlife.app.894](https://doi.org/10.25663/brainlife.app.894), choose the `neuro/meeg/mne/epochs` dataset (e.g. produced by the `epoch` app) from your project as the `epo` input and press **Execute**. The HTML report is saved to your project as `report/html`; the dataset statistics and the condition plots are shown in the `product.json` view of the process.
 
 ### Locally
 
@@ -84,7 +84,7 @@ python main.py
 - One `Evoked` is computed per event type of the epochs (`Epochs.average()`), in order of increasing event id, and each is drawn with `Evoked.plot_joint`.
 - Figure files are named `erp_<condition>.png`, with `/` and spaces in the condition name replaced by `_`.
 - The report is only written when at least one condition has epochs.
-- To stay under the `product.json` size limit, only the first six conditions are embedded in `product.json`; every condition plot is saved in `out_figs/`.
+- The plots embedded in `product.json` are screen-resolution copies of the full-resolution files in `out_figs/`; if there are so many that `product.json` would exceed its 1 MB limit, the largest are left out with a warning (they stay in `out_figs/`).
 
 ## Citing
 

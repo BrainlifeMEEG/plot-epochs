@@ -38,8 +38,7 @@ from brainlife_utils import (
     ensure_output_dirs,
     create_product_json,
     add_info_to_product,
-    add_image_to_product,
-    save_figure_with_base64
+    add_image_to_product
 )
 
 # Set up matplotlib for headless execution
@@ -74,8 +73,7 @@ product_items = []
 # Plot evoked response for each condition
 evokeds = []
 titles = []
-skipped_conds = 0
-for idx, (condition_name, condition_id) in enumerate(sorted(conditions.items(), key=lambda x: x[1])):
+for condition_name, condition_id in sorted(conditions.items(), key=lambda x: x[1]):
     print(f"Processing condition: {condition_name}")
     
     # Extract epochs for this condition
@@ -98,14 +96,9 @@ for idx, (condition_name, condition_id) in enumerate(sorted(conditions.items(), 
     # Save figure
     fig_name = f"erp_{condition_name.replace('/', '_').replace(' ', '_')}.png"
     fig_path = op.join('out_figs', fig_name)
-    fig_base64 = save_figure_with_base64(fig, fig_path, dpi_file=150, dpi_base64=80)
-    
-    if idx < 6:  # Add first 6 conditions to report for visualization
-        # add to product
-        add_image_to_product(product_items, fig_name, base64_data=fig_base64)
-    else:
-        skipped_conds += 1
-        print(f"  Note: Condition {condition_name} has been saved but not added here due to file size limits. Check out_figs/ for all condition plots.")
+    fig.savefig(fig_path, dpi=150, bbox_inches='tight')
+    plt.close(fig)
+    add_image_to_product(product_items, fig_name, filepath=fig_path)
     
     print(f"  Saved: {fig_name} ({len(condition_epochs)} epochs averaged)")
 
@@ -115,7 +108,6 @@ add_info_to_product(product_items, f"Processed {len(epochs)} epochs")
 add_info_to_product(product_items, f"Conditions: {', '.join(titles)}")
 add_info_to_product(product_items, f"Channels: {len(epochs.ch_names)}")
 add_info_to_product(product_items, f"Sampling rate: {epochs.info['sfreq']} Hz")
-add_info_to_product(product_items, f"{skipped_conds} conditions skipped in pictures below due to file size limits (see out_figs/).", msg_type='warning')
 
 # == GENERATE HTML REPORT ==
 if evokeds:

@@ -112,7 +112,7 @@ add_info_to_product(product_items, f"Sampling rate: {epochs.info['sfreq']} Hz")
 # == GENERATE HTML REPORT ==
 if evokeds:
     report.add_evokeds(evokeds=evokeds, titles=titles)
-    report.save('out_report/report.html', overwrite=True, verbose=False)
+    report.save('out_report/report.html', overwrite=True, verbose=False, open_browser=False)
     print("HTML report saved to out_report/report.html")
 
 # == CREATE PRODUCT.JSON ==

@@ -80,7 +80,7 @@ for condition_name, condition_id in sorted(conditions.items(), key=lambda x: x[1
     condition_epochs = epochs[condition_name]
     
     if len(condition_epochs) == 0:
-        print(f"  Warning: No epochs for condition {condition_name}")
+        add_info_to_product(product_items, f"No epochs for condition {condition_name}: not plotted", 'warning')
         continue
     
     # Compute average
